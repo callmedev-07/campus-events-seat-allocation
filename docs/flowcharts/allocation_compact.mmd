@@ -1,0 +1,13 @@
+flowchart LR
+    A[Valid, scored<br/>requests] --> B[Quick sort<br/>score ↓ · time ↑ · ID]
+    B --> C{Open quota?}
+    C -- yes --> D[Phase 1<br/>quota seats to<br/>other departments]
+    C -- no --> E
+    D --> E[Phase 2<br/>next request<br/>in rank order]
+    E --> F{Seats needed<br/>≤ seats left?}
+    F -- yes --> G[Allocate<br/>seats left −= seats]
+    F -- no --> H[Waitlist queue<br/>keep going]
+    G --> I{More<br/>requests?}
+    H --> I
+    I -- yes --> E
+    I -- no --> J[Report:<br/>allocated · waitlist ·<br/>rejected · summary]

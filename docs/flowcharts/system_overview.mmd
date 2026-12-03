@@ -1,0 +1,33 @@
+flowchart LR
+    subgraph M3[Rajarshi Chakraborty]
+      SD[sample_data.py]
+      VA[validation.py]
+    end
+    subgraph M1[Devarshi Raj Parasar]
+      MO[models.py<br/>SeatRequest, Event,<br/>Workshop, GuestLecture, Fest]
+      SM[seat_manager.py<br/>AllocationResult,<br/>cancel, undo]
+    end
+    subgraph M2[Soham Senapati]
+      DS[data_structures.py<br/>Waitlist queue, ActionHistory stack]
+      SO[sorting.py<br/>quick sort, shuffle]
+    end
+    subgraph M4[Aayush Makwana]
+      AL[allocators.py<br/>Greedy, FCFS, Lottery]
+      MA[main.py<br/>menu]
+    end
+    subgraph M5[Shivansh Gupta]
+      OP[optimal.py<br/>DP knapsack, brute force]
+      RE[reports.py<br/>tables, metrics, benchmark]
+    end
+    SD --> MA
+    VA --> AL
+    MO --> VA
+    DS --> SM
+    SO --> SM
+    SO --> AL
+    SM --> AL
+    AL --> OP
+    AL --> RE
+    OP --> RE
+    RE --> MA
+    AL --> MA

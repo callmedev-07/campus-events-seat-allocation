@@ -1,0 +1,24 @@
+flowchart TD
+    A([Start]) --> B[/Read event and list of seat requests/]
+    B --> C{Is the event valid?<br/>seats ≥ 0, limits sensible}
+    C -- No --> C1[/Show reason, stop/] --> Z([End])
+    C -- Yes --> D[Check every request:<br/>fields, year, seats, department, time]
+    D --> E{Valid?}
+    E -- No --> E1[Add to rejected list with reason]
+    E -- Yes --> F[Keep it]
+    E1 --> G
+    F --> G[Remove duplicates:<br/>keep earliest request per student]
+    G --> H[Score each request<br/>base + relevance + year + fairness]
+    H --> I[Quick sort by score ↓,<br/>then registration time ↑, then ID]
+    I --> J{Open quota > 0?}
+    J -- Yes --> K[Phase 1: walk ranked list,<br/>give quota seats to students<br/>from other departments that fit]
+    J -- No --> L
+    K --> L[Phase 2: walk the remaining ranked list]
+    L --> M{Request seats ≤ seats left?}
+    M -- Yes --> N[Allocate, seats left -= request seats]
+    M -- No --> O[Add to waitlist queue]
+    N --> P{More requests?}
+    O --> P
+    P -- Yes --> M
+    P -- No --> Q[/Print allocated, waitlist,<br/>rejected and summary/]
+    Q --> Z

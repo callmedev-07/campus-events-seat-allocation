@@ -1,0 +1,20 @@
+flowchart TD
+    A([Cancel request for student ID]) --> B{Student found?}
+    B -- No --> B1[/Not found/] --> Z([Done])
+    B -- Yes --> C{Current status?}
+    C -- Waitlisted --> D[Remove from waitlist queue]
+    D --> D1[Push 'withdraw' onto undo stack] --> Z
+    C -- Allocated --> E[Free their seats]
+    E --> F[Go through waitlist front to back]
+    F --> G{Fits in seats left?}
+    G -- Yes --> H[Promote: allocate]
+    G -- No --> I[Keep waiting, same order]
+    H --> J{More on waitlist?}
+    I --> J
+    J -- Yes --> G
+    J -- No --> K[Push 'cancel' + promoted list onto undo stack] --> Z
+    C -- Other --> C1[/Nothing to cancel/] --> Z
+    U([Undo]) --> U1{Stack empty?}
+    U1 -- Yes --> U2[/Nothing to undo/]
+    U1 -- No --> U3[Pop latest action]
+    U3 --> U4[Take seats back from promoted students,<br/>put them back on waitlist in original order,<br/>give the cancelled student their seats again]

@@ -1,0 +1,12 @@
+flowchart LR
+    A[Cancel<br/>student ID] --> B{Status?}
+    B -- waitlisted --> C[Remove from<br/>waitlist]
+    B -- allocated --> D[Free their seats]
+    D --> E[Scan waitlist<br/>front → back]
+    E --> F{Fits?}
+    F -- yes --> G[Promote]
+    F -- no --> H[Stays, same order]
+    C --> S[(Push action on<br/>undo stack)]
+    G --> S
+    H --> S
+    S --> U[Undo = pop:<br/>reverse promotions,<br/>restore seats]
