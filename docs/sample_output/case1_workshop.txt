@@ -1,0 +1,76 @@
+
+==============================================================================
+ CampusEvents - Fair Seat Allocation
+==============================================================================
+
+  1. Normal case 1: Workshop (relevant departments first)
+  2. Normal case 2: Guest lecture with an open quota
+  3. Normal case 3: Fest with group bookings, then cancellations
+  4. Edge cases
+  5. Compare greedy with FCFS, lottery and the optimal DP
+  6. Speed test and brute-force check
+  7. Enter your own event and requests
+  8. Manage the last allocation (status, cancel, undo)
+  0. Exit
+Choose an option: 
+==============================================================================
+ Hands-on Python for Data Analysis  |  method: Greedy priority
+==============================================================================
+ [Workshop] Hands-on Python for Data Analysis | 20 seats | relevant: Computer Science, Data Science | max 2 per request | open quota 10%
+
+-- Allocated, in rank order --------------------------------------------------
+  #  ID    Name                Department       Yr Seats  Score   Time
+  1  S119  Rohan Saxena        Data Science      3     1    100   09:30
+  2  S106  Saanvi Reddy        Data Science      4     1     80   09:06
+  3  S113  Ayaan Khan          Computer Science  4     1     80   09:18
+  4  S127  Arnav Bhat          Data Science      4     2     80   09:50
+  5  S103  Kabir Nair          Data Science      3     2     75   09:02
+  6  S109  Reyansh Bose        Computer Science  3     2     75   09:11
+  7  S125  Yash Patil          Computer Science  3     1     75   09:45
+  8  S101  Aarav Mehta         Computer Science  2     1     70   09:00
+  9  S111  Advik Menon         Data Science      2     1     70   09:15
+ 10  S117  Ishaan Verma        Computer Science  2     1     70   09:25
+ 11  S121  Aditya Malhotra     Computer Science  1     2     65   09:35
+ 12  S110  Myra Pillai         Economics         4     1     55   09:13
+ 13  S115  Dhruv Chatterjee    Data Science      1     2     50   09:21
+ 14  S104  Ananya Iyer         Psychology        2     1     45   09:03
+ 15  S116  Navya Banerjee      Mathematics       2     1     45   09:24
+
+-- Waitlist, front first -----------------------------------------------------
+  #  ID    Name                Department       Yr Seats  Score   Time
+  1  S105  Vihaan Gupta        Computer Science  1     1     35   09:05
+  2  S120  Meera Krishnan      Design            4     1     30   09:32
+  3  S124  Zoya Siddiqui       Mathematics       4     2     30   09:42
+  4  S107  Arjun Das           Mathematics       3     2     25   09:08
+  5  S114  Anika Rao           Humanities        3     1     25   09:20
+  6  S118  Sara Thomas         Economics         3     2     25   09:27
+  7  S123  Krish Agarwal       Data Science      2     1     25   09:40
+  8  S112  Kiara Joshi         Management        2     2     20   09:16
+  9  S128  Riya Kapoor         Economics         2     1     20   09:52
+ 10  S102  Diya Sharma         Economics         1     1     15   09:01
+ 11  S108  Ira Kulkarni        Design            1     1     15   09:10
+ 12  S122  Tara Desai          Psychology        1     1     15   09:36
+ 13  S126  Pari Dutta          Management        1     1     15   09:47
+
+-- Rejected entries ----------------------------------------------------------
+  (none)
+
+-- Summary -------------------------------------------------------------------
+  Seats filled        : 20 of 20  (100.0%)
+  Requests served     : 15 of 28 valid requests
+  On waitlist         : 13
+  Rejected entries    : 0
+  Seats to relevant   : 85.0% of filled seats
+  Queue-jumps         : 0
+  Time taken          : 0.087 ms
+
+  1. Normal case 1: Workshop (relevant departments first)
+  2. Normal case 2: Guest lecture with an open quota
+  3. Normal case 3: Fest with group bookings, then cancellations
+  4. Edge cases
+  5. Compare greedy with FCFS, lottery and the optimal DP
+  6. Speed test and brute-force check
+  7. Enter your own event and requests
+  8. Manage the last allocation (status, cancel, undo)
+  0. Exit
+Choose an option: Goodbye.

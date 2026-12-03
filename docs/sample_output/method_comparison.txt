@@ -1,0 +1,111 @@
+
+==============================================================================
+ CampusEvents - Fair Seat Allocation
+==============================================================================
+
+  1. Normal case 1: Workshop (relevant departments first)
+  2. Normal case 2: Guest lecture with an open quota
+  3. Normal case 3: Fest with group bookings, then cancellations
+  4. Edge cases
+  5. Compare greedy with FCFS, lottery and the optimal DP
+  6. Speed test and brute-force check
+  7. Enter your own event and requests
+  8. Manage the last allocation (status, cancel, undo)
+  0. Exit
+Choose an option:   1. Workshop
+  2. Guest lecture
+  3. Fest
+Which case? 
+==============================================================================
+ Method comparison: Hands-on Python for Data Analysis
+==============================================================================
+ [Workshop] Hands-on Python for Data Analysis | 20 seats | relevant: Computer Science, Data Science | max 2 per request | open quota 10%
+
+Method                     Seats  Served   Value  % best  Jumps  Rel %      ms
+------------------------------------------------------------------------------
+Greedy priority               20      15    1380   100.0      0   85.0    0.06
+Greedy (no quota)             20      15    1380   100.0      0   85.0    0.04
+First come first served       20      15     980    71.0     62   55.0    0.03
+Random lottery                20      16     990    71.7     63   50.0    0.02
+Optimal (DP)                  20      15    1380   100.0      0   85.0    0.15
+
+  Value  = sum of (score x seats) over everyone served; higher means seats went to stronger claims.
+  Jumps  = pairs where someone ranked lower got seats while a higher-ranked request
+           of the same size or smaller was left out.
+  Rel %  = share of filled seats that went to students from relevant departments.
+  The lottery is random, so its row changes every run.
+
+  1. Normal case 1: Workshop (relevant departments first)
+  2. Normal case 2: Guest lecture with an open quota
+  3. Normal case 3: Fest with group bookings, then cancellations
+  4. Edge cases
+  5. Compare greedy with FCFS, lottery and the optimal DP
+  6. Speed test and brute-force check
+  7. Enter your own event and requests
+  8. Manage the last allocation (status, cancel, undo)
+  0. Exit
+Choose an option:   1. Workshop
+  2. Guest lecture
+  3. Fest
+Which case? 
+==============================================================================
+ Method comparison: The Economics of Climate Policy
+==============================================================================
+ [Guest Lecture] The Economics of Climate Policy | 30 seats | relevant: Economics, Management | max 2 per request | open quota 25%
+
+Method                     Seats  Served   Value  % best  Jumps  Rel %      ms
+------------------------------------------------------------------------------
+Greedy priority               30      22    1735    99.1      4   76.7    0.04
+Greedy (no quota)             30      22    1750   100.0      0   80.0    0.04
+First come first served       30      21    1410    80.6     78   53.3    0.03
+Random lottery                30      22    1490    85.1     51   60.0    0.02
+Optimal (DP)                  30      22    1750   100.0      0   80.0    0.16
+
+  Value  = sum of (score x seats) over everyone served; higher means seats went to stronger claims.
+  Jumps  = pairs where someone ranked lower got seats while a higher-ranked request
+           of the same size or smaller was left out.
+  Rel %  = share of filled seats that went to students from relevant departments.
+  The lottery is random, so its row changes every run.
+
+  1. Normal case 1: Workshop (relevant departments first)
+  2. Normal case 2: Guest lecture with an open quota
+  3. Normal case 3: Fest with group bookings, then cancellations
+  4. Edge cases
+  5. Compare greedy with FCFS, lottery and the optimal DP
+  6. Speed test and brute-force check
+  7. Enter your own event and requests
+  8. Manage the last allocation (status, cancel, undo)
+  0. Exit
+Choose an option:   1. Workshop
+  2. Guest lecture
+  3. Fest
+Which case? 
+==============================================================================
+ Method comparison: Spring Fest Pro-Show Pit Passes
+==============================================================================
+ [Fest] Spring Fest Pro-Show Pit Passes | 24 seats | relevant: open to all | max 6 per request | open quota 0%
+
+Method                     Seats  Served   Value  % best  Jumps  Rel %      ms
+------------------------------------------------------------------------------
+Greedy priority               24       8     415   100.0      0    0.0    0.02
+Greedy (no quota)             24       8     415   100.0      0    0.0    0.02
+First come first served       24       7     261    62.9      8    0.0    0.01
+Random lottery                24       8     297    71.6      6    0.0    0.01
+Optimal (DP)                  24       5     415   100.0      3    0.0    0.06
+
+  Value  = sum of (score x seats) over everyone served; higher means seats went to stronger claims.
+  Jumps  = pairs where someone ranked lower got seats while a higher-ranked request
+           of the same size or smaller was left out.
+  Rel %  = share of filled seats that went to students from relevant departments.
+  The lottery is random, so its row changes every run.
+
+  1. Normal case 1: Workshop (relevant departments first)
+  2. Normal case 2: Guest lecture with an open quota
+  3. Normal case 3: Fest with group bookings, then cancellations
+  4. Edge cases
+  5. Compare greedy with FCFS, lottery and the optimal DP
+  6. Speed test and brute-force check
+  7. Enter your own event and requests
+  8. Manage the last allocation (status, cancel, undo)
+  0. Exit
+Choose an option: Goodbye.

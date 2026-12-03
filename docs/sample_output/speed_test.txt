@@ -1,0 +1,52 @@
+
+==============================================================================
+ CampusEvents - Fair Seat Allocation
+==============================================================================
+
+  1. Normal case 1: Workshop (relevant departments first)
+  2. Normal case 2: Guest lecture with an open quota
+  3. Normal case 3: Fest with group bookings, then cancellations
+  4. Edge cases
+  5. Compare greedy with FCFS, lottery and the optimal DP
+  6. Speed test and brute-force check
+  7. Enter your own event and requests
+  8. Manage the last allocation (status, cancel, undo)
+  0. Exit
+Choose an option: 
+==============================================================================
+ Speed test: how running time grows with the number of requests
+==============================================================================
+ Requests   Seats   Greedy ms   FCFS ms      DP ms  Greedy % of best
+------------------------------------------------------------------------------
+      100     100         0.2      0.13       1.19             100.0
+      250     250        0.43      0.35       7.28             100.0
+      500     500        1.02       0.8       30.2             100.0
+     1000    1000        2.03      1.94     135.93             100.0
+     2000    2000        13.5      4.23     504.68             100.0
+
+  Seats are set to about 40% of total demand, so most events are oversubscribed.
+  Greedy is O(n log n) for the sort plus O(n) to fill seats.
+  DP is O(n x S): it grows with requests AND seats, and builds an (n+1) x (S+1) table.
+
+==============================================================================
+ Checking the DP against brute force on small inputs
+==============================================================================
+ Requests  Seats    Brute ms     DP ms  Subsets tried  Same answer
+------------------------------------------------------------------------------
+        8      8        0.17      0.02            256          yes
+       12     12        2.81      0.02           4096          yes
+       16     16       49.02      0.04          65536          yes
+       18     18       269.7      0.06         262144          yes
+
+  Brute force tries all 2^n subsets, so each extra request doubles its work.
+
+  1. Normal case 1: Workshop (relevant departments first)
+  2. Normal case 2: Guest lecture with an open quota
+  3. Normal case 3: Fest with group bookings, then cancellations
+  4. Edge cases
+  5. Compare greedy with FCFS, lottery and the optimal DP
+  6. Speed test and brute-force check
+  7. Enter your own event and requests
+  8. Manage the last allocation (status, cancel, undo)
+  0. Exit
+Choose an option: Goodbye.

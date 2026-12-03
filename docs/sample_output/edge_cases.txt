@@ -1,0 +1,223 @@
+
+==============================================================================
+ CampusEvents - Fair Seat Allocation
+==============================================================================
+
+  1. Normal case 1: Workshop (relevant departments first)
+  2. Normal case 2: Guest lecture with an open quota
+  3. Normal case 3: Fest with group bookings, then cancellations
+  4. Edge cases
+  5. Compare greedy with FCFS, lottery and the optimal DP
+  6. Speed test and brute-force check
+  7. Enter your own event and requests
+  8. Manage the last allocation (status, cancel, undo)
+  0. Exit
+Choose an option: 
+==============================================================================
+ Edge case 1: Zero seats
+==============================================================================
+  Expectation: Event has no seats at all. Everyone should be waitlisted, nobody allocated.
+
+==============================================================================
+ Cancelled-venue Workshop  |  method: Greedy priority
+==============================================================================
+ [Workshop] Cancelled-venue Workshop | 0 seats | relevant: Design | max 2 per request | open quota 10%
+
+-- Allocated, in rank order --------------------------------------------------
+  (none)
+
+-- Waitlist, front first -----------------------------------------------------
+  #  ID    Name                Department       Yr Seats  Score   Time
+  1  S401  Asha Kumar          Design            2     1     70   08:00
+  2  S402  Bilal Ahmed         Economics         3     1     25   08:05
+
+-- Rejected entries ----------------------------------------------------------
+  (none)
+
+-- Summary -------------------------------------------------------------------
+  Seats filled        : 0 of 0  (0.0%)
+  Requests served     : 0 of 2 valid requests
+  On waitlist         : 2
+  Rejected entries    : 0
+  Seats to relevant   : 0.0% of filled seats
+  Queue-jumps         : 0
+  Time taken          : 0.014 ms
+
+==============================================================================
+ Edge case 2: More seats than demand
+==============================================================================
+  Expectation: Supply is larger than demand. Everyone should get a seat and seats are left over.
+
+==============================================================================
+ Library Orientation  |  method: Greedy priority
+==============================================================================
+ [Guest Lecture] Library Orientation | 50 seats | relevant: Humanities | max 2 per request | open quota 25%
+
+-- Allocated, in rank order --------------------------------------------------
+  #  ID    Name                Department       Yr Seats  Score   Time
+  1  S411  Charu Lata          Humanities        1     2     55   08:00
+  2  S413  Ela Bose            Design            3     2     25   08:03
+  3  S412  Dev Anand           Economics         2     1     20   08:02
+
+-- Waitlist, front first -----------------------------------------------------
+  (none)
+
+-- Rejected entries ----------------------------------------------------------
+  (none)
+
+-- Summary -------------------------------------------------------------------
+  Seats filled        : 5 of 50  (10.0%)
+  Requests served     : 3 of 3 valid requests
+  On waitlist         : 0
+  Rejected entries    : 0
+  Seats to relevant   : 40.0% of filled seats
+  Queue-jumps         : 0
+  Time taken          : 0.013 ms
+
+==============================================================================
+ Edge case 3: Dirty data
+==============================================================================
+  Expectation: Duplicates, bad seat counts, unknown department, bad time, missing field. Bad entries are rejected with a reason; the rest are still allocated.
+
+==============================================================================
+ Excel Modelling Bootcamp  |  method: Greedy priority
+==============================================================================
+ [Workshop] Excel Modelling Bootcamp | 4 seats | relevant: Economics | max 2 per request | open quota 10%
+
+-- Allocated, in rank order --------------------------------------------------
+  #  ID    Name                Department       Yr Seats  Score   Time
+  1  S421  Farhan Ali          Economics         2     1     70   09:05
+  2  S430  Omkar Joshi         Design            1     2     15   09:15
+
+-- Waitlist, front first -----------------------------------------------------
+  (none)
+
+-- Rejected entries ----------------------------------------------------------
+  S422      Must ask for at least 1 seat
+  S423      Asked for 7 seats, limit is 2
+  S424      Unknown department: Astrology
+  S425      Year must be 1, 2, 3 or 4
+  S426      Seats must be a whole number, got two
+  S427      Bad registration time: 25:61
+  S428      Missing field: seats
+  Entry #10 Student ID is empty
+  S429      No-show count must be 0 or more
+  S421      Duplicate request at 09:10 (kept the one at 09:05)
+
+-- Summary -------------------------------------------------------------------
+  Seats filled        : 3 of 4  (75.0%)
+  Requests served     : 2 of 2 valid requests
+  On waitlist         : 0
+  Rejected entries    : 10
+  Seats to relevant   : 33.3% of filled seats
+  Queue-jumps         : 0
+  Time taken          : 0.005 ms
+
+==============================================================================
+ Edge case 4: Everyone tied
+==============================================================================
+  Expectation: Same department, year and history, so every score is equal. Registration time must break the tie.
+
+==============================================================================
+ Open Mic Night  |  method: Greedy priority
+==============================================================================
+ [Fest] Open Mic Night | 3 seats | relevant: open to all | max 6 per request | open quota 0%
+
+-- Allocated, in rank order --------------------------------------------------
+  #  ID    Name                Department       Yr Seats  Score   Time
+  1  S441  Pranav A            Economics         2     1     10   18:00
+  2  S442  Pranav B            Economics         2     1     10   18:01
+  3  S443  Pranav C            Economics         2     1     10   18:02
+
+-- Waitlist, front first -----------------------------------------------------
+  #  ID    Name                Department       Yr Seats  Score   Time
+  1  S444  Pranav D            Economics         2     1     10   18:03
+
+-- Rejected entries ----------------------------------------------------------
+  (none)
+
+-- Summary -------------------------------------------------------------------
+  Seats filled        : 3 of 3  (100.0%)
+  Requests served     : 3 of 4 valid requests
+  On waitlist         : 1
+  Rejected entries    : 0
+  Seats to relevant   : 0.0% of filled seats
+  Queue-jumps         : 0
+  Time taken          : 0.008 ms
+
+==============================================================================
+ Edge case 5: No requests
+==============================================================================
+  Expectation: Nobody applied. The program should report empty lists, not crash.
+
+==============================================================================
+ 8 AM Saturday Lecture  |  method: Greedy priority
+==============================================================================
+ [Guest Lecture] 8 AM Saturday Lecture | 40 seats | relevant: Mathematics | max 2 per request | open quota 25%
+
+-- Allocated, in rank order --------------------------------------------------
+  (none)
+
+-- Waitlist, front first -----------------------------------------------------
+  (none)
+
+-- Rejected entries ----------------------------------------------------------
+  (none)
+
+-- Summary -------------------------------------------------------------------
+  Seats filled        : 0 of 40  (0.0%)
+  Requests served     : 0 of 0 valid requests
+  On waitlist         : 0
+  Rejected entries    : 0
+  Seats to relevant   : 0.0% of filled seats
+  Queue-jumps         : 0
+  Time taken          : 0.001 ms
+
+==============================================================================
+ Edge case 6: Big request does not fit
+==============================================================================
+  Expectation: After the top group takes 4 of 5 seats, the next request (3 seats) cannot fit, so it is skipped and a smaller, lower-ranked request takes the last seat.
+
+==============================================================================
+ Rooftop Stargazing  |  method: Greedy priority
+==============================================================================
+ [Fest] Rooftop Stargazing | 5 seats | relevant: open to all | max 6 per request | open quota 0%
+
+-- Allocated, in rank order --------------------------------------------------
+  #  ID    Name                Department       Yr Seats  Score   Time
+  1  S451  Astro Club (Uma)    Mathematics       3     4     35   20:00
+  2  S453  Wren Paul           Design            1     1     10   20:02
+
+-- Waitlist, front first -----------------------------------------------------
+  #  ID    Name                Department       Yr Seats  Score   Time
+  1  S452  Vir Das             Economics         2     3     35   20:01
+  2  S454  Xavier Lobo         Psychology        2     1     10   20:03
+
+-- Rejected entries ----------------------------------------------------------
+  (none)
+
+-- Summary -------------------------------------------------------------------
+  Seats filled        : 5 of 5  (100.0%)
+  Requests served     : 2 of 4 valid requests
+  On waitlist         : 2
+  Rejected entries    : 0
+  Seats to relevant   : 0.0% of filled seats
+  Queue-jumps         : 0
+  Time taken          : 0.007 ms
+
+==============================================================================
+ Edge case 7: Invalid event
+==============================================================================
+  Expectation: Negative seat count. The event itself is rejected before any allocation runs.
+  Event rejected: Seat count cannot be negative
+
+  1. Normal case 1: Workshop (relevant departments first)
+  2. Normal case 2: Guest lecture with an open quota
+  3. Normal case 3: Fest with group bookings, then cancellations
+  4. Edge cases
+  5. Compare greedy with FCFS, lottery and the optimal DP
+  6. Speed test and brute-force check
+  7. Enter your own event and requests
+  8. Manage the last allocation (status, cancel, undo)
+  0. Exit
+Choose an option: Goodbye.

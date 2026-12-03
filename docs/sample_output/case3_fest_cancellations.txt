@@ -1,0 +1,86 @@
+
+==============================================================================
+ CampusEvents - Fair Seat Allocation
+==============================================================================
+
+  1. Normal case 1: Workshop (relevant departments first)
+  2. Normal case 2: Guest lecture with an open quota
+  3. Normal case 3: Fest with group bookings, then cancellations
+  4. Edge cases
+  5. Compare greedy with FCFS, lottery and the optimal DP
+  6. Speed test and brute-force check
+  7. Enter your own event and requests
+  8. Manage the last allocation (status, cancel, undo)
+  0. Exit
+Choose an option: 
+==============================================================================
+ Spring Fest Pro-Show Pit Passes  |  method: Greedy priority
+==============================================================================
+ [Fest] Spring Fest Pro-Show Pit Passes | 24 seats | relevant: open to all | max 6 per request | open quota 0%
+
+-- Allocated, in rank order --------------------------------------------------
+  #  ID    Name                Department       Yr Seats  Score   Time
+  1  S304  Shreya Pal          Psychology        2     3     35   11:02
+  2  S308  Kavya Nanda         Data Science      1     4     35   11:06
+  3  S301  Dance Club (Ria)    Design            2     6     10   11:00
+  4  S302  Aman Batra          Economics         1     2     10   11:00
+  5  S303  Quiz Club (Neel)    Mathematics       3     5     10   11:01
+  6  S306  Gaurav Lal          Management        3     1     10   11:04
+  7  S309  Mohit Rana          Economics         4     2     10   11:07
+  8  S310  Prerna Bajaj        Design            1     1     10   11:09
+
+-- Waitlist, front first -----------------------------------------------------
+  #  ID    Name                Department       Yr Seats  Score   Time
+  1  S307  Drama Club (Isha)   Humanities        2     6     10   11:05
+  2  S311  Film Club (Arjun)   Humanities        3     6     10   11:10
+  3  S312  Siddharth Jain      Computer Science  2     3     10   11:12
+  4  S314  Vikram Sethi        Mathematics       1     1     10   11:15
+  5  S305  Music Club (Tejas)  Computer Science  4     6      1   11:03
+  6  S313  Tanya Bhalla        Psychology        3     2      1   11:13
+
+-- Rejected entries ----------------------------------------------------------
+  (none)
+
+-- Summary -------------------------------------------------------------------
+  Seats filled        : 24 of 24  (100.0%)
+  Requests served     : 8 of 14 valid requests
+  On waitlist         : 6
+  Rejected entries    : 0
+  Seats to relevant   : 0.0% of filled seats
+  Queue-jumps         : 0
+  Time taken          : 0.041 ms
+
+==============================================================================
+ Cancellations on the fest allocation
+==============================================================================
+
+-- Request to cancel S301 (currently ALLOCATED) ------------------------------
+  S301 cancelled 6 seat(s)
+  Promoted from waitlist: S307 Drama Club (Isha) (6 seat(s))
+  Seats left: 0   Waitlist: FRONT [S311, S312, S314, S305, S313] BACK
+
+-- Request to cancel S310 (currently ALLOCATED) ------------------------------
+  S310 cancelled 1 seat(s)
+  Promoted from waitlist: S314 Vikram Sethi (1 seat(s))
+  Seats left: 0   Waitlist: FRONT [S311, S312, S305, S313] BACK
+
+-- Request to cancel S304 (currently ALLOCATED) ------------------------------
+  S304 cancelled 3 seat(s)
+  Promoted from waitlist: S312 Siddharth Jain (3 seat(s))
+  Seats left: 0   Waitlist: FRONT [S311, S305, S313] BACK
+
+-- Undo the last action ------------------------------------------------------
+  Undo: S304 has the seat(s) back, 1 promotion(s) reversed
+  Seats left: 0   Waitlist: FRONT [S311, S312, S305, S313] BACK
+  Action history: LATEST -> cancel S310 -> cancel S301
+
+  1. Normal case 1: Workshop (relevant departments first)
+  2. Normal case 2: Guest lecture with an open quota
+  3. Normal case 3: Fest with group bookings, then cancellations
+  4. Edge cases
+  5. Compare greedy with FCFS, lottery and the optimal DP
+  6. Speed test and brute-force check
+  7. Enter your own event and requests
+  8. Manage the last allocation (status, cancel, undo)
+  0. Exit
+Choose an option: Goodbye.

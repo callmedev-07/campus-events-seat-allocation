@@ -1,0 +1,78 @@
+
+==============================================================================
+ CampusEvents - Fair Seat Allocation
+==============================================================================
+
+  1. Normal case 1: Workshop (relevant departments first)
+  2. Normal case 2: Guest lecture with an open quota
+  3. Normal case 3: Fest with group bookings, then cancellations
+  4. Edge cases
+  5. Compare greedy with FCFS, lottery and the optimal DP
+  6. Speed test and brute-force check
+  7. Enter your own event and requests
+  8. Manage the last allocation (status, cancel, undo)
+  0. Exit
+Choose an option: 
+==============================================================================
+ The Economics of Climate Policy  |  method: Greedy priority
+==============================================================================
+ [Guest Lecture] The Economics of Climate Policy | 30 seats | relevant: Economics, Management | max 2 per request | open quota 25%
+
+-- Allocated, in rank order --------------------------------------------------
+  #  ID    Name                Department       Yr Seats  Score   Time
+  1  S210  Harsh Vardhan       Economics         3     1     90   10:11
+  2  S201  Aditi Rao           Economics         4     1     80   10:00
+  3  S208  Varun Kamath        Management        4     2     80   10:08
+  4  S227  Jahnavi Reddy       Management        4     1     80   10:38
+  5  S203  Pooja Hegde         Management        3     2     65   10:02
+  6  S205  Fatima Sheikh       Humanities        4     1     65   10:04
+  7  S221  Bhavya Arora        Economics         3     2     65   10:27
+  8  S223  Deepa Nair          Management        3     1     65   10:31
+  9  S230  Manav Chopra        Economics         3     1     65   10:43
+ 10  S206  Rahul Prasad        Economics         2     2     60   10:05
+ 11  S213  Ritika Sen          Management        2     1     60   10:15
+ 12  S219  Yamini Rao          Economics         2     1     60   10:24
+ 13  S212  Om Tiwari           Economics         1     2     55   10:14
+ 14  S218  Wasim Akhtar        Management        1     1     55   10:23
+ 15  S225  Gauri Pandey        Economics         1     1     55   10:35
+ 16  S215  Tanvi Jain          Economics         4     2     50   10:18
+ 17  S222  Chirag Mittal       Mathematics       3     1     50   10:29
+ 18  S228  Karan Oberoi        Economics         2     2     45   10:40
+ 19  S214  Samar Gill          Data Science      4     1     40   10:17
+ 20  S220  Zubin Irani         Psychology        4     2     40   10:26
+ 21  S207  Sneha Ghosh         Psychology        3     1     25   10:06
+ 22  S226  Hriday Sinha        Design            3     1     25   10:36
+
+-- Waitlist, front first -----------------------------------------------------
+  #  ID    Name                Department       Yr Seats  Score   Time
+  1  S204  Kunal Shah          Economics         1     1     40   10:02
+  2  S202  Neil Fernandes      Computer Science  2     2     20   10:01
+  3  S209  Lakshmi Narayan     Mathematics       2     1     20   10:09
+  4  S217  Vani Murthy         Humanities        2     2     20   10:21
+  5  S224  Eshan Roy           Data Science      2     2     20   10:33
+  6  S211  Nisha Bhatt         Design            1     2     15   10:12
+  7  S216  Uday Kiran          Computer Science  1     1     15   10:20
+  8  S229  Leela Menon         Humanities        1     1     15   10:41
+
+-- Rejected entries ----------------------------------------------------------
+  (none)
+
+-- Summary -------------------------------------------------------------------
+  Seats filled        : 30 of 30  (100.0%)
+  Requests served     : 22 of 30 valid requests
+  On waitlist         : 8
+  Rejected entries    : 0
+  Seats to relevant   : 76.7% of filled seats
+  Queue-jumps         : 4
+  Time taken          : 0.064 ms
+
+  1. Normal case 1: Workshop (relevant departments first)
+  2. Normal case 2: Guest lecture with an open quota
+  3. Normal case 3: Fest with group bookings, then cancellations
+  4. Edge cases
+  5. Compare greedy with FCFS, lottery and the optimal DP
+  6. Speed test and brute-force check
+  7. Enter your own event and requests
+  8. Manage the last allocation (status, cancel, undo)
+  0. Exit
+Choose an option: Goodbye.
